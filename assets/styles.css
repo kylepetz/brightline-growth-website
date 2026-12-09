@@ -764,3 +764,20 @@ html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mod
 @keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(90deg); } }
 @keyframes nudge { 0%, 85%, 100% { transform: none; } 90% { transform: translateY(-2px); } 95% { transform: translateY(1px); } }
 @keyframes hop { 40% { transform: translateY(-6px); } 100% { transform: none; } }
+
+/* Phones: fit the sample campaign table so the Pause button shows without sideways scrolling */
+@media (max-width: 559px) {
+  .mock-table { font-size: 14px; }
+  .mock-table th { white-space: normal; }
+  .mock-table td:first-child { white-space: normal; }
+  .mock-table .r { padding-left: var(--space-3); }
+  .mock-table .act { padding-left: var(--space-2); }
+  .flag { display: table; margin: var(--space-1) 0 0; }
+  .mock-pause { padding: 7px 8px; min-width: 64px; }
+}
+@media (max-width: 399px) {
+  .mock-body { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .mock-table { font-size: 13px; }
+  .mock-table .r { padding-left: var(--space-2); }
+  .mock-pause { min-width: 58px; padding: 7px 6px; font-size: 12px; }
+}
