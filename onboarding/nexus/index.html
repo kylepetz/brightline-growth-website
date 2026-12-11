@@ -16,7 +16,8 @@
 <style>
   .ob-gate { max-width: 440px; }
   .ob-wrap { max-width: 760px; }
-  .ob-bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .ob-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--border); }
+  body.ob-open { padding-bottom: 64px; }
   .ob-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-3); }
   .ob-progress { display: flex; align-items: center; gap: var(--space-3); font-size: 14px; }
   .ob-meter { width: 140px; height: 6px; background: var(--border); }
@@ -24,7 +25,7 @@
   .ob-status { font-size: 14px; color: var(--ink-muted); }
   .ob-status.err { color: var(--negative); }
   .ob-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-8); padding: 0; list-style: none; font-size: 14px; }
-  .ob-section { border-top: 4px solid var(--accent); padding-top: var(--space-6); margin-bottom: var(--space-12); scroll-margin-top: 72px; }
+  .ob-section { border-top: 4px solid var(--accent); padding-top: var(--space-6); margin-bottom: var(--space-12); scroll-margin-top: 84px; }
   .ob-section h2 { margin-bottom: var(--space-2); }
   .ob-section > p { color: var(--ink-muted); margin: 0 0 var(--space-6); }
   .ob-q { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); }
@@ -35,7 +36,8 @@
   .ob-opts { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
   @media (min-width: 600px) { .ob-opts { grid-template-columns: 1fr 1fr; } }
   .ob-opt { display: flex; gap: var(--space-2); align-items: flex-start; font-size: 15px; line-height: 22px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); cursor: pointer; }
-  .ob-opt input { margin-top: 4px; accent-color: var(--lime-700); }
+  .field .ob-opt input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 2px 0 0; flex: none; accent-color: var(--lime-700); }
+  .ob-opt span { flex: 1; }
   .ob-opt:has(input:checked) { border-color: var(--accent-ink); background: var(--surface-raised); }
   .ob-meta { font-size: 12px; line-height: 16px; color: var(--ink-muted); min-height: 16px; }
   .ob-meta.saving { color: var(--accent-ink); }
@@ -179,7 +181,7 @@
 
   function render(answers) {
     $("gate-section").hidden = true;
-    $("ob-bar").hidden = false; $("ob-section").hidden = false;
+    $("ob-bar").hidden = false; $("ob-section").hidden = false; document.body.classList.add("ob-open");
     $("ob-title").textContent = state.q.title;
     $("ob-sub").textContent = "Signed in as " + state.name + ". Answers save automatically and are shared with everyone who has the password.";
     $("ob-intro").textContent = state.q.intro;
