@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /onboarding/
 
 Sitemap: https://brightlinegrowth.com/sitemap.xml
