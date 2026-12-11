@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Client onboarding | Brightline Growth</title>
+<meta name="theme-color" content="#071d3e">
+<link rel="icon" type="image/svg+xml" href="/assets/bg-mark.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+  .ob-gate { max-width: 440px; }
+  .ob-wrap { max-width: 760px; }
+  .ob-bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .ob-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-3); }
+  .ob-progress { display: flex; align-items: center; gap: var(--space-3); font-size: 14px; }
+  .ob-meter { width: 140px; height: 6px; background: var(--border); }
+  .ob-meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .ob-status { font-size: 14px; color: var(--ink-muted); }
+  .ob-status.err { color: var(--negative); }
+  .ob-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-8); padding: 0; list-style: none; font-size: 14px; }
+  .ob-section { border-top: 4px solid var(--accent); padding-top: var(--space-6); margin-bottom: var(--space-12); scroll-margin-top: 72px; }
+  .ob-section h2 { margin-bottom: var(--space-2); }
+  .ob-section > p { color: var(--ink-muted); margin: 0 0 var(--space-6); }
+  .ob-q { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .ob-q > label, .ob-q legend { font-size: 16px; line-height: 24px; font-weight: 700; padding: 0; }
+  .ob-q fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .ob-help { font-size: 14px; line-height: 20px; color: var(--ink-muted); margin: 0; }
+  .ob-q textarea { min-height: 110px; }
+  .ob-opts { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .ob-opts { grid-template-columns: 1fr 1fr; } }
+  .ob-opt { display: flex; gap: var(--space-2); align-items: flex-start; font-size: 15px; line-height: 22px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); cursor: pointer; }
+  .ob-opt input { margin-top: 4px; accent-color: var(--lime-700); }
+  .ob-opt:has(input:checked) { border-color: var(--accent-ink); background: var(--surface-raised); }
+  .ob-meta { font-size: 12px; line-height: 16px; color: var(--ink-muted); min-height: 16px; }
+  .ob-meta.saving { color: var(--accent-ink); }
+  .ob-meta.err { color: var(--negative); }
+  .ob-tools { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-strong); }
+  .btn-ghost:hover { background: var(--surface-raised); color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Brightline Growth home"><img class="logo-light" src="/assets/brightline-growth-lockup.svg" alt="Brightline Growth" width="170" height="54"><img class="logo-dark" src="/assets/brightline-growth-lockup-reversed.svg" alt="" width="170" height="54"></a>
+    <nav class="nav" aria-label="Main">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Client onboarding</span>
+    <h1 class="display-lg" id="ob-title">Welcome aboard</h1>
+    <p class="body-lg" id="ob-sub">Enter the password from Kyle's email to open your questionnaire.</p>
+  </div>
+</section>
+
+<!-- Password gate -->
+<section class="section" id="gate-section">
+  <div class="wrap">
+    <form class="form ob-gate" id="gate" novalidate>
+      <div class="field">
+        <label for="gate-name">Your name</label>
+        <input id="gate-name" type="text" autocomplete="name" required>
+        <p class="ob-help">Shown next to the answers you add, so the team can see who answered what.</p>
+      </div>
+      <div class="field">
+        <label for="gate-pw">Password</label>
+        <input id="gate-pw" type="password" autocomplete="current-password" required>
+        <p class="error" id="gate-err" aria-live="polite"></p>
+      </div>
+      <div><button class="btn" type="submit" id="gate-btn">Open questionnaire</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- Questionnaire (rendered after unlock) -->
+<div class="ob-bar" id="ob-bar" hidden>
+  <div class="wrap">
+    <div class="ob-progress"><div class="ob-meter" aria-hidden="true"><span id="ob-meter"></span></div><span id="ob-count">0 of 0 answered</span></div>
+    <span class="ob-status" id="ob-status" aria-live="polite">All changes saved</span>
+  </div>
+</div>
+<section class="section" id="ob-section" hidden>
+  <div class="wrap ob-wrap">
+    <p class="body-lg" id="ob-intro"></p>
+    <ul class="ob-toc" id="ob-toc"></ul>
+    <div id="ob-form"></div>
+    <div class="ob-tools">
+      <button class="btn btn-ghost" type="button" id="ob-copy">Copy all answers</button>
+      <button class="btn btn-ghost" type="button" id="ob-lock">Lock this device</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-meta">
+      <span>&copy; 2026 Brightline Growth. Private client page.</span>
+      <span>Questions? Reply to Kyle's email.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbw6PDhPXUM1cuw7CTWgSmaVNQZeKL4_pUG5dZ60sTqOPxc5djd7hvB3Oii5oSPsX92k/exec";
+  var KEY = "ob-nexus";
+  var SAVE_DELAY = 1200, POLL_MS = 30000;
+
+  var state = { pw: "", name: "", q: null, answers: {}, fields: {}, dirty: {}, timers: {}, inflight: 0, failed: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function call(body) {
+    body.password = state.pw;
+    return fetch(API, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  // ---------- Gate ----------
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (saved.name) $("gate-name").value = saved.name;
+    if (saved.pw) { state.pw = saved.pw; state.name = saved.name || ""; unlock(true); }
+  } catch (e) {}
+
+  $("gate").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("gate-name").value.trim(), pw = $("gate-pw").value.trim();
+    $("gate-err").textContent = "";
+    if (!name) { $("gate-err").textContent = "Please add your name."; $("gate-name").focus(); return; }
+    if (!pw) { $("gate-err").textContent = "Please enter the password."; $("gate-pw").focus(); return; }
+    state.name = name; state.pw = pw;
+    unlock(false);
+  });
+
+  function unlock(silent) {
+    var btn = $("gate-btn");
+    btn.disabled = true; btn.textContent = "Opening...";
+    call({ action: "load" }).then(function (res) {
+      btn.disabled = false; btn.textContent = "Open questionnaire";
+      if (!res.ok) {
+        if (silent) { localStorage.removeItem(KEY); return; }
+        $("gate-err").textContent = res.error === "locked" ? "Too many tries. Please wait 10 minutes and try again." : "That password didn't work. Check Kyle's email and try again.";
+        return;
+      }
+      try { localStorage.setItem(KEY, JSON.stringify({ name: state.name, pw: state.pw })); } catch (e) {}
+      state.q = res.questionnaire;
+      render(res.answers || {});
+      setInterval(poll, POLL_MS);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Open questionnaire";
+      if (!silent) $("gate-err").textContent = "Couldn't connect. Check your internet connection and try again.";
+    });
+  }
+
+  // ---------- Render ----------
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render(answers) {
+    $("gate-section").hidden = true;
+    $("ob-bar").hidden = false; $("ob-section").hidden = false;
+    $("ob-title").textContent = state.q.title;
+    $("ob-sub").textContent = "Signed in as " + state.name + ". Answers save automatically and are shared with everyone who has the password.";
+    $("ob-intro").textContent = state.q.intro;
+    var form = $("ob-form"), toc = $("ob-toc");
+    state.q.sections.forEach(function (s, si) {
+      var li = el("li"); var a = el("a", { href: "#s-" + s.id }, (si + 1) + ". " + s.title); li.appendChild(a); toc.appendChild(li);
+      var sec = el("section", { "class": "ob-section", id: "s-" + s.id });
+      sec.appendChild(el("h2", null, s.title));
+      if (s.intro) sec.appendChild(el("p", null, s.intro));
+      s.questions.forEach(function (q) { sec.appendChild(renderQ(q)); });
+      form.appendChild(sec);
+    });
+    applyAnswers(answers, true);
+  }
+
+  function renderQ(q) {
+    var wrap = el("div", { "class": "ob-q field" });
+    var fid = "q-" + q.id, helpId = fid + "-help", metaId = fid + "-meta";
+    var f = { q: q, wrap: wrap };
+    if (q.type === "choice" || q.type === "multi") {
+      var fs = el("fieldset", { "aria-describedby": (q.help ? helpId + " " : "") + metaId });
+      fs.appendChild(el("legend", null, q.label));
+      if (q.help) fs.appendChild(el("p", { "class": "ob-help", id: helpId }, q.help));
+      var opts = el("div", { "class": "ob-opts" });
+      f.inputs = [];
+      q.options.forEach(function (o, i) {
+        var lab = el("label", { "class": "ob-opt" });
+        var inp = el("input", { type: q.type === "choice" ? "radio" : "checkbox", name: fid, value: o });
+        inp.addEventListener("change", function () { changed(q.id, true); });
+        // Let people clear a single-choice answer by clicking the selected option again.
+        if (q.type === "choice") inp.addEventListener("click", function () {
+          if (inp.dataset.was === "1") { inp.checked = false; changed(q.id, true); }
+          f.inputs.forEach(function (x) { x.dataset.was = x.checked ? "1" : ""; });
+        });
+        lab.appendChild(inp); lab.appendChild(el("span", null, o));
+        opts.appendChild(lab); f.inputs.push(inp);
+      });
+      fs.appendChild(opts);
+      wrap.appendChild(fs);
+    } else {
+      wrap.appendChild(el("label", { "for": fid }, q.label));
+      if (q.help) wrap.appendChild(el("p", { "class": "ob-help", id: helpId }, q.help));
+      var input = q.type === "textarea" ? el("textarea", { id: fid }) : el("input", { id: fid, type: "text" });
+      input.setAttribute("aria-describedby", (q.help ? helpId + " " : "") + metaId);
+      input.setAttribute("maxlength", "8000");
+      input.addEventListener("input", function () { changed(q.id, false); });
+      input.addEventListener("blur", function () { if (state.dirty[q.id]) flush(q.id); });
+      wrap.appendChild(input); f.input = input;
+    }
+    f.meta = el("p", { "class": "ob-meta", id: metaId, "aria-live": "polite" });
+    wrap.appendChild(f.meta);
+    state.fields[q.id] = f;
+    return wrap;
+  }
+
+  function getVal(id) {
+    var f = state.fields[id];
+    if (f.input) return f.input.value;
+    var picked = f.inputs.filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    if (f.q.type === "choice") return picked[0] || "";
+    return picked.length ? JSON.stringify(picked) : "";
+  }
+
+  function setVal(id, v) {
+    var f = state.fields[id];
+    if (f.input) { f.input.value = v; return; }
+    var picked = [];
+    if (f.q.type === "choice") picked = v ? [v] : [];
+    else { try { picked = v ? JSON.parse(v) : []; } catch (e) { picked = []; } }
+    f.inputs.forEach(function (i) { i.checked = picked.indexOf(i.value) !== -1; i.dataset.was = i.checked ? "1" : ""; });
+  }
+
+  function isFocused(id) {
+    var f = state.fields[id], a = document.activeElement;
+    return f.input ? a === f.input : f.inputs.indexOf(a) !== -1;
+  }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    var sameDay = d.toDateString() === new Date().toDateString();
+    return (sameDay ? "" : d.toLocaleDateString([], { month: "short", day: "numeric" }) + ", ") + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+
+  function applyAnswers(answers, force) {
+    Object.keys(state.fields).forEach(function (id) {
+      var a = answers[id];
+      state.answers[id] = a;
+      var f = state.fields[id];
+      if (!state.dirty[id] && (force || !isFocused(id))) {
+        var v = a ? a.v : "";
+        if (getVal(id) !== v) setVal(id, v);
+      }
+      if (!state.dirty[id]) {
+        f.meta.className = "ob-meta";
+        f.meta.textContent = a && a.at ? (a.v ? "Answered" : "Cleared") + (a.by ? " by " + a.by : "") + ", " + fmtTime(a.at) : "";
+      }
+    });
+    progress();
+  }
+
+  function progress() {
+    var ids = Object.keys(state.fields), done = 0;
+    ids.forEach(function (id) { if (getVal(id).trim()) done++; });
+    $("ob-count").textContent = done + " of " + ids.length + " answered";
+    $("ob-meter").style.width = (ids.length ? Math.round(done / ids.length * 100) : 0) + "%";
+  }
+
+  // ---------- Saving ----------
+  function changed(id, now) {
+    state.dirty[id] = true;
+    var f = state.fields[id];
+    f.meta.className = "ob-meta saving"; f.meta.textContent = "Saving...";
+    status();
+    progress();
+    clearTimeout(state.timers[id]);
+    state.timers[id] = setTimeout(function () { flush(id); }, now ? 200 : SAVE_DELAY);
+  }
+
+  function flush(id) {
+    clearTimeout(state.timers[id]);
+    if (!state.dirty[id]) return;
+    var payload = {}; payload[id] = getVal(id);
+    var sent = payload[id];
+    state.inflight++; status();
+    call({ action: "save", name: state.name, answers: payload }).then(function (res) {
+      state.inflight--;
+      if (!res.ok) throw new Error(res.error);
+      state.failed = false;
+      if (getVal(id) === sent) state.dirty[id] = false;
+      applyAnswers(res.answers, false);
+      status();
+    }).catch(function () {
+      state.inflight--; state.failed = true;
+      var f = state.fields[id];
+      f.meta.className = "ob-meta err"; f.meta.textContent = "Not saved yet. Retrying...";
+      status();
+      state.timers[id] = setTimeout(function () { flush(id); }, 5000);
+    });
+  }
+
+  function pending() { return Object.keys(state.dirty).some(function (k) { return state.dirty[k]; }); }
+
+  function status() {
+    var s = $("ob-status");
+    if (state.failed) { s.className = "ob-status err"; s.textContent = "Connection problem. Your answers will save when it's back."; }
+    else if (state.inflight || pending()) { s.className = "ob-status"; s.textContent = "Saving..."; }
+    else { s.className = "ob-status"; s.textContent = "All changes saved"; }
+  }
+
+  function poll() {
+    if (document.hidden) return;
+    call({ action: "poll" }).then(function (res) { if (res.ok) applyAnswers(res.answers, false); }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && state.q) poll(); });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (state.q && (pending() || state.inflight)) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  // ---------- Tools ----------
+  $("ob-copy").addEventListener("click", function () {
+    var out = [state.q.title, ""];
+    state.q.sections.forEach(function (s) {
+      out.push(s.title.toUpperCase());
+      s.questions.forEach(function (q) {
+        var v = getVal(q.id);
+        if (q.type === "multi" && v) { try { v = JSON.parse(v).join(", "); } catch (e) {} }
+        out.push("Q: " + q.label); out.push("A: " + (v.trim() || "(no answer)")); out.push("");
+      });
+    });
+    var text = out.join("\n"), btn = this;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy all answers"; }, 2000);
+    });
+  });
+
+  $("ob-lock").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>
