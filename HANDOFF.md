@@ -35,4 +35,4 @@ Publish this static site to a new public GitHub repo (`brightline-growth-website
 
 ## Known limits
 - `404.html` uses root-absolute paths so it renders on any bad URL.
-- Fonts load from Google Fonts (disclosed in the privacy policy). Self-host to drop that dependency.
+- Fonts are self-hosted in `assets/fonts` (Latin characters only). Two are preloaded in each page head; keep those paths in sync if a file is renamed.
