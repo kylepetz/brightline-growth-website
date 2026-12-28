@@ -147,7 +147,6 @@ h3 { font-size: 20px; line-height: 26px; }
 .nav { display: flex; align-items: center; gap: var(--space-6); }
 .nav a { font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; }
 .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
-.nav .btn[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--btn-sweep); } /* navy on the lime button in dark mode */
 .nav .nav-hide { display: none; }
 @media (min-width: 560px) { .nav .nav-hide { display: inline; } .logo img { width: 170px; } }
 
@@ -381,7 +380,7 @@ html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mod
 /* Avoid one short word alone on the last line, where the browser supports it */
 .lead, .prose p, .prose li, .legal p, .legal li, .qa dd, .do p, .cost-notes p, .twice-copy p, .where-list dd, .swap-table td, .next p, .form-note { text-wrap: pretty; }
 
-/* Links that jump to a section stop right under the header, with no strip of the section above */
+/* Links that jump to a section tuck its top edge at or just under the header, so no strip of the section above shows */
 main > section[id] { scroll-margin-top: -27px; }
 @media (min-width: 560px) { main > section[id] { scroll-margin-top: -24px; } }
 
