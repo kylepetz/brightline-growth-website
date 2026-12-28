@@ -5,9 +5,9 @@
 <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Marketing Attribution and Tracking Setup | Brightline Growth</title>
-<meta name="description" content="Marketing attribution and conversion tracking setup: pixel and conversion API audits, clean event data, and blended CAC and MER reporting from your own data.">
+<meta name="description" content="Marketing attribution and conversion tracking setup. I find out why Google, Meta, and your store disagree, fix it, and build reports from your own sales data.">
 <meta property="og:title" content="Marketing Attribution and Tracking Setup | Brightline Growth">
-<meta property="og:description" content="Marketing attribution and conversion tracking setup: pixel and conversion API audits, clean event data, and blended CAC and MER reporting from your own data.">
+<meta property="og:description" content="Marketing attribution and conversion tracking setup. I find out why Google, Meta, and your store disagree, fix it, and build reports from your own sales data.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#071d3e">
 <link rel="canonical" href="https://brightlinegrowth.com/attribution.html">
@@ -31,7 +31,7 @@
   "name": "Marketing attribution and conversion tracking",
   "serviceType": "Marketing attribution and conversion tracking",
   "url": "https://brightlinegrowth.com/attribution.html",
-  "description": "Marketing attribution and conversion tracking setup: pixel and conversion API audits, clean event data, and blended CAC and MER reporting from your own data.",
+  "description": "Marketing attribution and conversion tracking setup. I find out why Google, Meta, and your store disagree, fix it, and build reports from your own sales data.",
   "provider": {
    "@type": "ProfessionalService",
    "name": "Brightline Growth",
@@ -104,143 +104,79 @@
   </div>
 </header>
 <main id="main">
+<section class="page-head page-head-lg">
+  <div class="wrap">
+    <h1 class="h-xl">Marketing attribution and tracking</h1>
+    <p class="lead">Attribution just means knowing which ads your sales came from. Google and Facebook will each give you an answer, and the answers usually don't match.</p>
+  </div>
+  <svg class="wedge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,64 1440,0 1440,64"/></svg>
+</section>
 
-<section class="page-head svc-head">
+<section class="twice" aria-labelledby="twice-title">
   <div class="wrap">
-    <span class="eyebrow">Services / Attribution</span>
-    <h1 class="display-lg rise">Marketing attribution and tracking</h1>
-    <p class="body-lg">Tracking and reporting that lines up with your actual revenue, so you can see which channels are bringing in customers.</p>
-    <ul class="chips chips-inverse" aria-label="Tools I work in"><li>GA4</li><li>Google Tag Manager</li><li>Looker Studio</li><li>Google Sheets</li><li>Shopify</li></ul>
-  </div>
-  <svg class="head-geo" viewBox="0 0 172 100" aria-hidden="true"><rect x="0" y="30" width="26" height="70"/><rect x="34" y="42" width="26" height="58"/><rect x="68" y="56" width="26" height="44"/><rect x="102" y="70" width="26" height="30"/><polygon points="136,100 172,100 172,4 136,22"/></svg>
-</section>
-<section class="svc-section" aria-labelledby="problem-title">
-  <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="problem-title">The problem</h2>
-      <p class="body-lg muted">Every ad platform takes as much credit as it can. Add up what each one reports and you'll usually get more conversions than you had.</p>
+    <div class="twice-copy">
+      <h2 class="h-big" id="twice-title">Why they don't match</h2>
+      <p>Say someone clicks your Facebook ad on Monday. On Thursday they search for you on Google, click that ad, and buy something.</p>
+      <p>You made one sale. But Facebook counts it, and so does Google. Neither one is lying, they just can't see each other. Do that all month and your reports will show more sales than your store does.</p>
+      <p>I'll get you to one set of numbers that matches your store or CRM.</p>
     </div>
-    <figure class="overcount">
-      <div class="oc-row">
-        <span class="oc-label">Conversions reported by the ad platforms</span>
-        <div class="oc-track oc-track-line"><div class="oc-bar"><span style="flex:38">Google</span><span style="flex:42">Meta</span><span style="flex:20">Microsoft</span></div></div>
-      </div>
-      <div class="oc-row">
-        <span class="oc-label">Sales recorded in your store or CRM</span>
-        <div class="oc-track"><div class="oc-bar oc-actual"><span>Actual sales</span></div></div>
-      </div>
-      <figcaption>Illustration. Each platform counts the same sale, so the reported total runs past what you sold.</figcaption>
-    </figure>
-    <p class="svc-answer">I get you to one set of numbers that matches what's in your store or CRM.</p>
+    <table class="tally">
+      <caption>One customer, one order</caption>
+      <tbody>
+        <tr><th scope="row">Facebook says</th><td>1 sale</td></tr>
+        <tr><th scope="row">Google says</th><td>1 sale</td></tr>
+        <tr class="tally-sum"><th scope="row">Your ad reports</th><td>2 sales</td></tr>
+        <tr class="tally-real"><th scope="row">Your store</th><td>1 sale</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
-<section class="svc-section" aria-labelledby="included-title">
+
+<section class="row" aria-labelledby="fix-title">
   <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="included-title">What's included</h2>
-      <p class="body-lg muted">Tracking that's set up right, and reporting built on your own sales data.</p>
-    </div>
-    <ul class="spec">
-      <li><h3>Tracking audit</h3><p>Pixels, tags, and events checked across the ad platforms, GA4, and Tag Manager.</p></li>
-      <li><h3>Conversion APIs</h3><p>Meta Conversions API and Google enhanced conversions, so sales still count when browsers block pixels.</p></li>
-      <li><h3>Offline conversions</h3><p>Sales, qualified leads, and calls sent from your CRM back to the ad platforms.</p></li>
-      <li><h3>Event cleanup</h3><p>One consistent set of events, with each purchase and lead counted once.</p></li>
-      <li><h3>UTM and naming standards</h3><p>A simple system for tagging links and naming campaigns so reports group correctly.</p></li>
-      <li><h3>Revenue reporting</h3><p>Blended CAC, MER, ROAS, and payback period, pulled from Shopify or your CRM.</p></li>
-      <li><h3>Dashboards</h3><p>Looker Studio or Google Sheets, connected to your own data and shared with your team.</p></li>
-      <li><h3>Ongoing monitoring</h3><p>Tracking breaks when sites change. I watch for it and fix it.</p></li>
-    </ul>
-  </div>
-</section>
-<section class="svc-section" aria-labelledby="fit-title">
-  <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="fit-title">Who it's for</h2>
-    </div>
-    <div class="fit">
-      <div>
-        <ul class="checks">
-      <li>You spend on more than one ad channel</li>
-      <li>Your Meta, Google, and Shopify numbers don't agree</li>
-      <li>You recently rebuilt your site or switched agencies</li>
-    </ul>
-        <p class="svc-note muted">For DTC ecommerce, subscription, and lead generation businesses. Attribution is an add-on to <a href="paid-media.html">paid media management</a>, either in the retainer or as a separate project.</p>
-      </div>
-      <p class="callout"><strong>Your accounts stay yours.</strong> Your ad accounts and data stay in your name, and you keep full admin access. I'll walk you through any change I make.</p>
+    <h2 class="h-big" id="fix-title">What I do about it</h2>
+    <div class="prose">
+      <p>I start by asking how you sell and which numbers your team looks at. Then I test your tracking from end to end (pixels, tags, and events, across your ad platforms, GA4, and Tag Manager), compare it to your real sales, and send you a list of what's wrong, with the biggest problems first.</p>
+      <p>Then I fix it:</p>
+      <ul>
+        <li>Each purchase or lead gets counted once.</li>
+        <li>Meta's Conversions API and Google's enhanced conversions get set up, so sales still count when a browser blocks the usual tracking.</li>
+        <li>If you close sales by phone or in a CRM, those get sent back to the ad platforms too.</li>
+        <li>Links and campaigns get named the same way every time, so your reports group correctly.</li>
+      </ul>
+      <p>Last, I build you a dashboard in Looker Studio or Google Sheets with spend, customers, and revenue by channel, using your own sales data from Shopify or your CRM. I'll walk your team through it, and I document everything I change.</p>
+      <p>Fair warning: tracking breaks when sites change. If you're on a retainer, I watch for that and fix it.</p>
     </div>
   </div>
 </section>
-<section class="svc-section" aria-labelledby="steps-title">
+
+<section class="row" aria-labelledby="models-title">
   <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="steps-title">How it works</h2>
-    </div>
-    <ol class="steps">
-      <li><span class="step-n" aria-hidden="true">1</span><h3>Discovery call</h3><p>I learn how you sell and which numbers your team watches.</p></li>
-      <li><span class="step-n" aria-hidden="true">2</span><h3>Audit</h3><p>I test tracking end to end and compare what the platforms say against real sales. You get a list of issues ranked by impact.</p></li>
-      <li><span class="step-n" aria-hidden="true">3</span><h3>Fix and set up</h3><p>I fix tags and events and set up conversion APIs and offline conversions. Everything I change gets documented.</p></li>
-      <li><span class="step-n" aria-hidden="true">4</span><h3>Build reporting</h3><p>I build a dashboard with spend, customers, and revenue by channel and walk your team through it.</p></li>
-      <li><span class="step-n" aria-hidden="true">5</span><h3>Monitor</h3><p>I keep an eye on tracking as part of the retainer and keep you posted however your team prefers.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="svc-section" aria-labelledby="models-title">
-  <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="models-title">My take on attribution models</h2>
-      <p class="body-lg muted">No model is perfect. Platforms over-count, and last-click shortchanges the channels that start the buying process. Privacy changes make both a little worse every year.</p>
-    </div>
-    <div class="split">
-      <div>
-        <h3>Where I start</h3>
-        <p class="muted">Blended numbers like MER and total CAC. Then I use platform and analytics data to decide where to move budget within that.</p>
-        <ul class="chips chips-accent"><li>MER</li><li>Total CAC</li></ul>
-      </div>
-      <div>
-        <h3>When the spend justifies it</h3>
-        <p class="muted">I've used all of these. You don't need any of them to start, but I'll tell you when one would pay for itself.</p>
-        <ul class="chips"><li>Triple Whale</li><li>Northbeam</li><li>Measured</li><li>Holdout tests</li><li>Geo lift tests</li></ul>
-      </div>
+    <h2 class="h-big" id="models-title">My take on attribution models</h2>
+    <div class="prose">
+      <p>None of them are perfect. The ad platforms count too much. Last-click reports give all the credit to the final ad, which shortchanges whatever got the person interested in the first place. Privacy changes make both a little worse every year.</p>
+      <p>So I'd start simple: your total revenue divided by your total ad spend (that's MER), and your total ad spend divided by your new customers (that's blended CAC). Nobody can double count those. Then I use the platform data to decide where to move budget.</p>
+      <p>If you're spending enough, there are tools and tests that get you closer. I've used Triple Whale, Northbeam, and Measured, along with holdout and geo lift tests, where you turn ads off for some people or places and see what happens to sales. You don't need any of that to start, but I'll tell you if one would pay for itself.</p>
     </div>
   </div>
 </section>
-<section class="svc-section section-raised" aria-labelledby="ai-title">
+
+<section class="row" aria-labelledby="when-title">
   <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="ai-title">How I use AI</h2>
-      <p class="body-lg muted">I'm AI-forward in how I work. With dozens of tags and events to keep track of, AI does the tedious checking so nothing slips through.</p>
-    </div>
-    <div class="fit">
-      <ul class="checks">
-      <li>Comparing numbers across platforms and flagging tracking that stops firing</li>
-      <li>Drafting the summary that goes with each report</li>
-    </ul>
-      <p class="callout">I review anything AI produces before it goes live.</p>
+    <h2 class="h-big" id="when-title">When it's worth doing</h2>
+    <div class="prose">
+      <p>It's worth it if you advertise in more than one place and Meta, Google, and Shopify all give you a different number. Same if you just rebuilt your site or switched agencies and aren't sure what's still working.</p>
+      <p>AI does a lot of the tedious checking here, like comparing numbers across platforms and catching tags that stop firing.</p>
     </div>
   </div>
 </section>
-<section class="svc-section" aria-labelledby="pricing-title">
+
+<section class="cost" aria-labelledby="cost-title">
   <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="pricing-title">Pricing</h2>
-    </div>
-    <dl class="facts">
-      <div><dt>Monthly retainers start at</dt><dd>$2,500</dd></div>
-      <div><dt>Projects start at, like a one-time tracking audit</dt><dd>$1,000</dd></div>
-      <div><dt>Minimum on retainers, then month to month</dt><dd>3 months</dd></div>
-      <div><dt>In growth marketing, with national DTC and subscription brands</dt><dd>15+ years</dd></div>
-    </dl>
-    <p class="svc-note muted">You'll work with me directly. After a quick call, I'll send a short written plan with pricing.</p>
-  </div>
-</section>
-<section class="svc-section" aria-labelledby="related-title">
-  <div class="wrap">
-    <div class="svc-intro">
-      <h2 id="related-title">Related services</h2>
-    </div>
-    <div class="related">
-      <a href="paid-media.html"><span class="related-title">Paid media management</span><span class="muted">Better tracking makes it a lot easier to decide where ad dollars go.</span></a>
-      <a href="automation.html"><span class="related-title">Marketing automation</span><span class="muted">Automation runs on clean event data.</span></a>
+    <h2 class="h-xl" id="cost-title">One-time projects start at $1,000.</h2>
+    <div class="cost-notes">
+      <p>This is an add-on to <a href="paid-media.html">paid media management</a>. I can do it as its own project, like a tracking audit, or as part of your monthly retainer.</p>
+      <p>Retainers start at $2,500 a month with a three-month minimum, and after that it's month to month. Your accounts and data stay in your name either way.</p>
     </div>
   </div>
 </section>
@@ -248,14 +184,11 @@
 <section class="cta" aria-labelledby="cta-title">
   <div class="wrap">
     <div>
-      <h2 class="display-lg" id="cta-title">Talk to me about attribution</h2>
-      <p style="margin-top:16px">Tell me about your business and what you're trying to do. I'll reply within one business day.</p>
+      <h2 class="h-big" id="cta-title">Numbers not adding up?</h2>
+      <p>Tell me where you advertise and which numbers don't agree. I'll reply within one business day.</p>
     </div>
     <a class="btn btn-inverse" href="contact.html">Get in touch</a>
   </div>
-  <svg class="cta-wedge" viewBox="0 0 280 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <polygon points="200,300 280,300 280,40 200,110" fill="#86cd03"/>
-  </svg>
 </section>
 </main>
 <footer class="site-footer">
