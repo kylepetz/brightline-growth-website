@@ -110,8 +110,10 @@ body {
   font-size: 16px;
   line-height: 24px;
   overflow-x: clip;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; /* footer stays at the bottom on short pages */
   touch-action: pan-x pan-y; /* no double-tap or pinch zoom */
 }
+main { flex: 1 0 auto; }
 img { max-width: 100%; display: block; }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent-ink); }
@@ -164,12 +166,6 @@ h3 { font-size: 20px; line-height: 26px; }
 /* Sections */
 .section { padding: var(--space-16) 0; }
 
-/* CTA band */
-.cta { background: var(--surface-inverse); color: var(--ink-inverse); padding: var(--space-16) 0; }
-.cta .wrap { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; }
-.cta p { margin: var(--space-3) 0 0; max-width: 520px; color: var(--on-inverse-muted); font-size: 18px; line-height: 28px; }
-@media (min-width: 800px) { .cta .wrap { flex-direction: row; align-items: center; justify-content: space-between; } }
-
 /* Footer */
 .site-footer { background: var(--surface-inverse); color: var(--ink-inverse); border-top: 1px solid var(--navy-700); padding: var(--space-12) 0 var(--space-8); }
 .site-footer .wrap { display: grid; gap: var(--space-8); }
@@ -200,6 +196,7 @@ h3 { font-size: 20px; line-height: 26px; }
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
   padding: var(--space-3); width: 100%; min-height: 48px;
 }
+.field ::placeholder { color: var(--ink-muted); opacity: 1; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -265,7 +262,7 @@ h3 { font-size: 20px; line-height: 26px; }
 
 /* Design review fixes */
 .skip:focus { z-index: 200; } /* stay above the sticky header */
-.site-footer :focus-visible, .cta :focus-visible, .page-head :focus-visible { outline-color: var(--lime); } /* 3:1 on navy */
+.site-footer :focus-visible, .page-head :focus-visible { outline-color: var(--lime); } /* 3:1 on navy */
 .toc li a { display: inline-block; padding: 3px 0; } /* 24px minimum tap height */
 
 /* ==========================================================================
@@ -378,7 +375,7 @@ html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mod
 .page-head .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-8); max-width: none; }
 .page-head .head-actions a:not(.btn) { color: var(--white); }
 .page-head .head-actions a:not(.btn):hover { color: var(--lime); }
-.head-actions .btn, .cta .btn { font-size: 16px; line-height: 24px; }
+.head-actions .btn, .cost .btn { font-size: 16px; line-height: 24px; }
 .wedge { display: block; width: 100%; height: 28px; margin-top: var(--space-12); fill: var(--lime); }
 @media (min-width: 720px) {
   .home-head { padding-top: 88px; }
@@ -426,7 +423,11 @@ html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mod
 
 /* Price, on lime in both themes */
 .cost { background: var(--lime); color: var(--navy); padding: var(--space-12) 0; }
-.cost a { color: var(--navy); }
+.cost a:not(.btn) { color: var(--navy); }
+.cost .btn { background: var(--navy); color: var(--white); }
+.cost .btn:hover { background: var(--navy-700); }
+.cost .btn::after { background: var(--white); }
+.cost-action { margin: var(--space-8) 0 0; }
 .cost :focus-visible { outline-color: var(--navy); }
 .cost-notes { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
 .cost-notes p { margin: 0; font-size: 18px; line-height: 28px; max-width: 32em; }
@@ -457,11 +458,20 @@ html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mod
 /* No double gap where two white sections meet */
 .twice + .row { padding-top: 0; }
 
-/* Automation: the problem, then what I'd do */
-.swap-list { margin: var(--space-6) 0 0; display: grid; gap: var(--space-8); }
-.swap-list dt { font-size: 21px; line-height: 28px; font-weight: 700; }
-.swap-list dd { margin: var(--space-2) 0 0; font-size: 18px; line-height: 28px; color: var(--ink-muted); }
-@media (min-width: 800px) { .swap-list { grid-template-columns: 1fr 1fr; gap: 40px 64px; margin-top: var(--space-12); } }
+/* Automation: the problem, then what I'd set up */
+.swap-table { width: 100%; border-collapse: collapse; margin-top: var(--space-6); font-size: 18px; line-height: 28px; }
+.swap-table th, .swap-table td { text-align: left; vertical-align: top; padding: var(--space-6) 0; border-top: 1px solid var(--border-strong); }
+.swap-table tbody th { font-weight: 700; }
+.swap-table thead th { padding: 0 0 var(--space-3); border: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--ink-muted); }
+.swap-table tr > :first-child { width: 45%; padding-right: var(--space-12); }
+.swap-table tbody tr:last-child > * { padding-bottom: 0; }
+@media (max-width: 719px) {
+  .swap-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .swap-table tbody, .swap-table tr, .swap-table tbody th, .swap-table td { display: block; }
+  .swap-table tr > :first-child { width: auto; padding: var(--space-6) 0 var(--space-1); }
+  .swap-table td, .swap-table tbody tr:last-child > td { padding: 0 0 var(--space-6); border-top: 0; }
+  .swap-table tbody tr:last-child > td { padding-bottom: 0; }
+}
 
 /* Contact: what happens after you write */
 .next { font-size: 18px; line-height: 28px; }
