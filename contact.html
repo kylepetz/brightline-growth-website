@@ -84,7 +84,7 @@
         </div>
         <div class="field">
           <label for="website">Website <span class="opt">(optional)</span></label>
-          <input id="website" name="website" type="text" inputmode="url" placeholder="example.com">
+          <input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com">
         </div>
       </div>
       <div class="form-row">
@@ -94,7 +94,7 @@
             <option>Paid media</option>
             <option>Attribution and reporting</option>
             <option>Marketing automation</option>
-            <option>Not sure yet</option>
+            <option selected>Not sure yet</option>
           </select>
         </div>
         <div class="field">
@@ -172,6 +172,12 @@
     ok = setErr("message", f.message.value.trim().length >= 10 ? "" : "Please add a sentence or two about what you need.") && ok;
     if (!ok) { e.preventDefault(); form.querySelector("[aria-invalid=true]").focus(); return; }
     btn.disabled = true; btn.textContent = "Sending...";
+  });
+
+  // Clear an error as soon as the visitor starts fixing it. Submit checks everything again.
+  ["name", "email", "message"].forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener("input", function () { if (input.hasAttribute("aria-invalid")) setErr(id, ""); });
   });
 
   // Re-enable the button if the visitor comes back with the browser's back button.
