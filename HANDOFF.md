@@ -11,7 +11,8 @@ Publish this static site to a new public GitHub repo (`brightline-growth-website
 ## Files
 | File | Purpose |
 |---|---|
-| `index.html` | Home: hero, 3 service cards, "rules we don't bend", CTA band |
+| `index.html` | Home: intro, four things to check, services, how I work, price, CTA |
+| `paid-media.html`, `attribution.html`, `automation.html` | One page per service |
 | `contact.html` | Contact form (validation, honeypot, FormSubmit POST with reCAPTCHA, redirects to `thanks.html`) |
 | `thanks.html` | Post-submit confirmation page (noindex) |
 | `privacy.html` | Privacy policy (CA/CCPA section, no analytics) |
